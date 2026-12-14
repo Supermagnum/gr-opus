@@ -29,6 +29,7 @@ jobs:
           pkg-config --modversion opus
       - name: Configure and build
         run: |
+          rm -rf build
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
           cmake --build build -j"$(nproc)"
           cmake --install build
