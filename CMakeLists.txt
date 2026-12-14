@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(gr-opus)
 
 # Set the version of this module here
@@ -51,6 +51,9 @@ if(NOT GRC_BLOCKS_DIR)
     endif()
 endif()
 set(GRC_BLOCKS_DIR ${GRC_BLOCKS_DIR} CACHE PATH "Directory for GRC block definitions")
+
+# CTest must be enabled from the top-level project for tests/ add_test() to register.
+enable_testing()
 
 # Add subdirectories
 add_subdirectory(lib)

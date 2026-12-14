@@ -28,7 +28,9 @@ find_package(PkgConfig REQUIRED)
 # Setup SWIG flags
 ########################################################################
 
-set(CMAKE_SWIG_FLAGS -fvirtual -python -c++ -keyword -w511)
+# Do not pass -python here: SWIG_ADD_LIBRARY(... LANGUAGE python) already adds it.
+# Duplicate -python fails on SWIG 4.x with "both -python and -python were specified".
+set(CMAKE_SWIG_FLAGS -fvirtual -c++ -keyword -w511)
 
 # Initialize GR_SWIG_INCLUDE_DIRS
 set(GR_SWIG_INCLUDE_DIRS "")
